@@ -1,0 +1,57 @@
+# ============================================================
+# Fase 5 - Evaluación Final POA
+# Problema 1: Clasificación de compromiso de sesiones de clientes
+# Curso: Fundamentos de Programación - 213022
+# ============================================================
+
+def clasificar_compromiso(duracion, clics):
+    """
+    Calcula la clasificación de compromiso de una sesión.
+    Parámetros:
+        duracion (int/float): duración de la sesión en segundos
+        clics (int): número de clics de la sesión
+    Retorna:
+        str: "Alto", "Bajo" o "Medio"
+    """
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+def generar_informe(matriz_sesiones):
+    """
+    Recorre la matriz de sesiones y muestra el informe de compromiso.
+    Parámetro:
+        matriz_sesiones (list): matriz [ID, duración, clics]
+    """
+    print("=" * 45)
+    print(" INFORME DE COMPROMISO DE SESIONES")
+    print("=" * 45)
+    print(f"{'ID Cliente':<12}{'Clasificación':<15}")
+    print("-" * 45)
+
+    for sesion in matriz_sesiones:
+        id_cliente = sesion[0]
+        duracion = sesion[1]
+        clics = sesion[2]
+        clasificacion = clasificar_compromiso(duracion, clics)
+        print(f"{id_cliente:<12}{clasificacion:<15}")
+
+    print("=" * 45)
+
+
+# ------------------- Programa principal -------------------
+if __name__ == "__main__":
+    # Matriz con 5 sesiones: [ID, Duración (seg), Número de clics]
+    sesiones = [
+        ["C001", 200, 10],   # Alto (200 > 180 y 10 > 8)
+        ["C002", 45, 2],     # Bajo (45 < 60 y 2 < 3)
+        ["C003", 120, 5],    # Medio
+        ["C004", 300, 9],    # Alto
+        ["C005", 59, 7],     # Bajo (59 < 60)
+    ]
+
+    generar_informe(sesiones)
